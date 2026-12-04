@@ -17,6 +17,7 @@ lib.mkIf (u.dotfiles != null) {
     description = "Apply the dotfiles (chezmoi)";
     unitConfig.ConditionUser = u.name;
     path = [
+      pkgs.bash # the shebang of the chezmoi scripts
       pkgs.chezmoi
       pkgs.git
     ];
