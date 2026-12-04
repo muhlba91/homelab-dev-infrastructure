@@ -17,6 +17,7 @@
     ./nix-ld.nix
     ./mise.nix
     ./claude-code.nix
+    ./antigravity-cli.nix
     ./paseo.nix
     ./docker.nix
     ./cleanup.nix

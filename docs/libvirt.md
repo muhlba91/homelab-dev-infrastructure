@@ -11,6 +11,7 @@ The VM is defined by [libvirt/hetzner-fra-dev-001.yml](../libvirt/hetzner-fra-de
 | Setting | Value | Why |
 | --- | --- | --- |
 | vCPUs / memory | 8 / 16 GiB | 2-4 concurrent workspaces plus agents |
+| CPU model | `host` | set by the router tool's domain template (`host-passthrough`), not the spec; the `agy` binary needs `pclmulqdq`, which a generic model lacks |
 | `mac` | `bc:24:11:25:ab:8e` | the host renames its NIC by MAC; the host file's `network.mac` |
 | disk 0 (`sda`, OS) | 64 GiB | wiped by every install (disko); the host file's `hardware.disk` is its stable path |
 | disk 1 (`sdb`, `/data`) | 200 GiB | homes, workspaces, Coder, PostgreSQL; never touched by an install |

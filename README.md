@@ -132,6 +132,10 @@ with `deploy.automated: true` are deployed by CI after every `pulumi up` on `mai
 - **Claude Code:** Anthropic's native build in `~/.local/bin` (`latest` channel); a user timer installs it (the
   manifest's signature checked against the pinned release key, then the checksum) and runs `claude update` daily. Log
   in once by hand (`claude`, then `/login`).
+- **Antigravity CLI:** the `agy` binary in `~/.local/bin`; a user timer installs it (the manifest's sha512 checked;
+  Google publishes no signature) and runs `agy update` daily. Log in once by hand (`agy`). The VM's CPU must expose
+  `pclmulqdq` (CPU type `host`): a generic default model lacks it and the binary crashes. The MCP servers come from
+  the dotfiles (`~/.gemini/config/mcp_config.json`).
 - **Dotfiles** (`user.dotfiles`): a user timer applies the chezmoi repository daily (`--force`); the system zsh stays
   the fallback.
 - **Docker** (`docker.enabled`): rootless, run by the user; ports bind to `127.0.0.1` unless published on the
@@ -152,7 +156,7 @@ with `deploy.automated: true` are deployed by CI after every `pulumi up` on `mai
 - **Vault Agent** (`vault.enabled`): a short-lived host token for the user, used by `vault`, fnox and Pulumi.
 - **fnox** (`vault.enabled`): `FNOX_PROFILE=dev` and a global config in `/etc/fnox` with the host's GCP key.
 - **`dev-health`:** failed units (user units warn), the user manager's groups, `/data` usage, Coder, the Vault token,
-  Docker, pending reboot.
+  Docker, Claude Code and the Antigravity CLI (warn when missing), pending reboot.
 
 ### Ports
 

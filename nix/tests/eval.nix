@@ -579,6 +579,24 @@ lib.runTests {
     };
   };
 
+  # antigravity cli: installed and updated by a user timer for the host's user
+  testAntigravityCli = {
+    expr = {
+      condition = dev.config.systemd.user.services.antigravity-cli-update.unitConfig.ConditionUser;
+      update = lib.hasInfix ''exec "$bin" update'' dev.config.systemd.user.services.antigravity-cli-update.script;
+      checksum = lib.hasInfix "sha512sum --check" dev.config.systemd.user.services.antigravity-cli-update.script;
+      allowList = lib.hasInfix "storage\\.googleapis\\.com/antigravity-public/" dev.config.systemd.user.services.antigravity-cli-update.script;
+      timer = dev.config.systemd.user.timers.antigravity-cli-update.wantedBy;
+    };
+    expected = {
+      condition = "daniel";
+      update = true;
+      checksum = true;
+      allowList = true;
+      timer = [ "timers.target" ];
+    };
+  };
+
   # Claude Code: installed and updated by a user timer for the host's user, ~/.local/bin in PATH.
   testClaudeCode = {
     expr = {

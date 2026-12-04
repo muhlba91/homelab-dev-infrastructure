@@ -15,9 +15,12 @@ Sections other than the base system apply only to hosts with that feature enable
 - [ ] a second `./host install` keeps everything on `/data`
 - [ ] `systemctl --user status claude-code-update` succeeded; `claude --version` is the latest release; after
   `claude install <older version>`, a start of the unit updates it again
+- [ ] `systemctl --user status antigravity-cli-update` succeeded; `agy --version` prints a version and `agy` starts once
+  logged in by hand; `grep -c pclmulqdq /proc/cpuinfo` is not 0
 - [ ] `dev-cleanup --dry-run` lists what it would delete; `systemctl --user start dev-cleanup` succeeds;
   `systemctl --user list-timers dev-cleanup` shows the next run
-- [ ] with `user.dotfiles`: `systemctl --user status dotfiles` succeeded; the shell is the dotfiles' zsh; a commit is
+- [ ] with `user.dotfiles`: `systemctl --user status dotfiles` succeeded;
+  `~/.gemini/config/mcp_config.json` exists; the shell is the dotfiles' zsh; a commit is
   still signed with the machine key
 
 ## Rootless Docker
