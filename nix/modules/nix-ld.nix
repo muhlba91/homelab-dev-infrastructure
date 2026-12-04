@@ -34,7 +34,7 @@
 
   # The module sets NIX_LD* for login sessions only; the user manager (workspace agents, user
   # services) gets them here.
-  systemd.user.extraConfig = dlib.userEnv {
+  systemd.user.settings.Manager.DefaultEnvironment = dlib.userEnv {
     inherit (config.environment.variables) NIX_LD NIX_LD_LIBRARY_PATH;
   };
 

@@ -38,7 +38,7 @@ lib.mkIf cfg.docker.enable {
 
   # The user manager (workspace agents, user services) gets DOCKER_HOST as well; testcontainers'
   # reaper mounts the socket by this path. The other users' managers have no access to it.
-  systemd.user.extraConfig = dlib.userEnv {
+  systemd.user.settings.Manager.DefaultEnvironment = dlib.userEnv {
     DOCKER_HOST = host;
     TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE = socket;
   };

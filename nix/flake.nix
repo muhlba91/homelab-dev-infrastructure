@@ -3,7 +3,7 @@
 
   inputs = {
     # Stable release; Renovate proposes the next one.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Single packages that must be newer than the release (an overlay per package; see the
     # modules using `pkgsUnstable`). Updated with flake.lock.

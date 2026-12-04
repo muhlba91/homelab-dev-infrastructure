@@ -37,5 +37,5 @@ lib.mkIf cfg.vault.enable {
   environment.etc."fnox/config.toml".text = globalConfig;
 
   environment.variables = env;
-  systemd.user.extraConfig = dlib.userEnv env;
+  systemd.user.settings.Manager.DefaultEnvironment = dlib.userEnv env;
 }

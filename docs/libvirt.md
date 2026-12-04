@@ -15,7 +15,7 @@ The VM is defined by [libvirt/hetzner-fra-dev-001.yml](../libvirt/hetzner-fra-de
 | `mac` | `bc:24:11:25:ab:8e` | the host renames its NIC by MAC; the host file's `network.mac` |
 | disk 0 (`sda`, OS) | 64 GiB | wiped by every install (disko); the host file's `hardware.disk` is its stable path |
 | disk 1 (`sdb`, `/data`) | 200 GiB | homes, workspaces, Coder, PostgreSQL; never touched by an install |
-| `iso` | NixOS minimal 26.05, attached as a CD-ROM | the installer; remove it from the spec after the install |
+| `iso` | NixOS minimal 26.11, attached as a CD-ROM | the installer; remove it from the spec after the install |
 
 The disks are zvols in the pool `guests` (`hetzner-fra-dev-001-disk0`, `hetzner-fra-dev-001-disk1`). The VM boots with
 OVMF (UEFI, Secure Boot off); the `qemu` hardware profile boots with either firmware.
