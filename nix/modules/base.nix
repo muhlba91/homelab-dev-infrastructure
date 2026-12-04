@@ -18,7 +18,7 @@ in
     builtins.match "0+[smh]" cfg.system.watchdog == null
   ) cfg.system.watchdog;
 
-  services.journald.extraConfig = "SystemMaxUse=1G";
+  services.journald.settings.Journal.SystemMaxUse = "1G";
   documentation.nixos.enable = false; # man pages stay
   environment.enableAllTerminfo = true; # ssh from ghostty, kitty, ...
 

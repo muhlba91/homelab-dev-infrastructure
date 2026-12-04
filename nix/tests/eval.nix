@@ -14,6 +14,10 @@ let
       (system.extendModules { modules = [ module ]; }).config.system.build.toplevel.drvPath
     ).success;
   fails = system: module: !(evaluates system module);
+
+  # Whether the user manager's DefaultEnvironment has an entry containing the text.
+  userEnvHas =
+    text: c: lib.any (lib.hasInfix text) c.systemd.user.settings.Manager.DefaultEnvironment;
 in
 lib.runTests {
   # `./host hosts` (CI deploys the automated hosts from it) and `./host`'s targets.
@@ -293,7 +297,7 @@ lib.runTests {
   testDevEnv = {
     expr = {
       nixLd = dev.config.programs.nix-ld.enable;
-      userManager = lib.hasInfix "NIX_LD=" dev.config.systemd.user.extraConfig;
+      userManager = userEnvHas "NIX_LD=" dev.config;
       envfs = dev.config.services.envfs.enable;
       mise =
         lib.hasInfix ''trusted_config_paths = ["/data/home/daniel/workspaces"]''
@@ -337,7 +341,7 @@ lib.runTests {
         ];
       condition = dev.config.systemd.user.services.docker.unitConfig.ConditionUser;
       inherit (dev.config.systemd.user.services.docker) restartIfChanged;
-      userManager = map (v: lib.hasInfix v dev.config.systemd.user.extraConfig) [
+      userManager = map (v: userEnvHas v dev.config) [
         "DOCKER_HOST=unix:///run/user/1000/docker.sock"
         "NIX_LD="
       ];
@@ -492,7 +496,7 @@ lib.runTests {
         sink = (builtins.head a.settings.auto_auth.sink).config;
         addr = c.environment.variables.VAULT_ADDR;
         configPath = c.environment.variables ? VAULT_CONFIG_PATH;
-        userManager = lib.hasInfix "VAULT_ADDR=https://vault.example.org:8200" c.systemd.user.extraConfig;
+        userManager = userEnvHas "VAULT_ADDR=https://vault.example.org:8200" c;
         minimal = minimal.config.services.vault-agent.instances ? dev;
       };
     expected = {
@@ -531,7 +535,7 @@ lib.runTests {
       {
         profile = c.environment.variables.FNOX_PROFILE;
         configDir = c.environment.variables.FNOX_CONFIG_DIR;
-        userManager = lib.hasInfix "FNOX_PROFILE=dev" c.systemd.user.extraConfig;
+        userManager = userEnvHas "FNOX_PROFILE=dev" c;
         provider = global.providers.dev-infrastructure;
         source = {
           inherit (global.profiles.dev.secrets.GCP_SOURCE_CREDENTIALS) provider value env;

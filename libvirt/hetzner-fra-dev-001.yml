@@ -11,5 +11,5 @@ disks:
   - size: 64
   - size: 200
 iso:
-  url: https://channels.nixos.org/nixos-26.05/latest-nixos-minimal-x86_64-linux.iso
-  name: nixos-minimal-26.05-x86_64.iso
+  url: https://channels.nixos.org/nixos-26.11/latest-nixos-minimal-x86_64-linux.iso
+  name: nixos-minimal-26.11-x86_64.iso

@@ -103,5 +103,5 @@ lib.mkIf v.enable {
   };
 
   environment.variables = env;
-  systemd.user.extraConfig = dlib.userEnv env;
+  systemd.user.settings.Manager.DefaultEnvironment = dlib.userEnv env;
 }
