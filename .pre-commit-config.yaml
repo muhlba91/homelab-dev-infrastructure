@@ -39,11 +39,12 @@ repos:
         language: system
         entry: shellcheck
         types: [shell]
-      - id: markdownlint-cli2
-        name: markdownlint-cli2
+      - id: rumdl
+        name: rumdl
         language: system
-        entry: markdownlint-cli2
+        entry: mise exec -- rumdl check
         types: [markdown]
+        exclude: ^LICENSE\.md$
       - id: golangci-lint
         name: golangci-lint
         language: system
