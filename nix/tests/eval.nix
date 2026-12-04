@@ -322,6 +322,32 @@ lib.runTests {
     };
   };
 
+  # The rendered user manager config (what systemd reads): the nix-ld variables as quoted
+  # DefaultEnvironment entries under [Manager].
+  testUserConf = {
+    expr =
+      map
+        (
+          s:
+          let
+            t = s.config.environment.etc."systemd/user.conf".text;
+          in
+          lib.hasPrefix "[Manager]\n" t
+          && lib.all (v: lib.hasInfix ''DefaultEnvironment="${v}"'' t) [
+            "NIX_LD=/run/current-system/sw/share/nix-ld/lib/ld.so"
+            "NIX_LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib"
+          ]
+        )
+        [
+          dev
+          minimal
+        ];
+    expected = [
+      true
+      true
+    ];
+  };
+
   # Rootless Docker for the user only (no docker group), never restarted by a deploy, localhost
   # as the default bind address, DOCKER_HOST in the user manager (next to nix-ld's variables).
   testDocker = {
