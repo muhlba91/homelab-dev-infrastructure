@@ -60,6 +60,13 @@ lib.mkIf c.enable {
       session=$(jq -n --arg e ${lib.escapeShellArg admin.email} --rawfile p "$pw" \
         '{email: $e, password: ($p | rtrimstr("\n"))}' |
         curl -fsS -X POST -H 'Content-Type: application/json' --data @- "$url/api/v2/users/login" | jq -er .session_token)
+      # an expired token keeps its name: delete it, or creating the new one fails with a conflict
+      ids=$(curl -fsS -H "Coder-Session-Token: $session" "$url/api/v2/users/me/keys/tokens" |
+        jq -r '.[]? | select(.token_name == "bootstrap") | .id')
+      for id in $ids; do
+        curl -fsS -X DELETE -H "Coder-Session-Token: $session" "$url/api/v2/users/me/keys/$id" >/dev/null
+      done
+      # lifetime 0 is the default of 7 days, counted from the last use and also the admin maximum
       jq -n '{token_name: "bootstrap", lifetime: 0}' |
         curl -fsS -X POST -H 'Content-Type: application/json' -H "Coder-Session-Token: $session" --data @- \
           "$url/api/v2/users/me/keys/tokens" | jq -er .key > ${tokenFile}.new
