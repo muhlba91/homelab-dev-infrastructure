@@ -41,6 +41,7 @@ lib.mkIf c.enable {
     };
     script = ''
       set -o pipefail
+      trap 'echo "coder-bootstrap: failed at script line $LINENO" >&2' ERR
       url=${localUrl}
       for _ in $(seq 60); do curl -fsS "$url/healthz" >/dev/null 2>&1 && break; sleep 2; done
       curl -fsS "$url/healthz" >/dev/null || { echo "coder-bootstrap: Coder not healthy after 2 minutes" >&2; exit 1; }
@@ -60,12 +61,11 @@ lib.mkIf c.enable {
       session=$(jq -n --arg e ${lib.escapeShellArg admin.email} --rawfile p "$pw" \
         '{email: $e, password: ($p | rtrimstr("\n"))}' |
         curl -fsS -X POST -H 'Content-Type: application/json' --data @- "$url/api/v2/users/login" | jq -er .session_token)
-      # an expired token keeps its name: delete it, or creating the new one fails with a conflict
-      ids=$(curl -fsS -H "Coder-Session-Token: $session" "$url/api/v2/users/me/keys/tokens" |
-        jq -r '.[]? | select(.token_name == "bootstrap") | .id')
-      for id in $ids; do
+      # an expired token keeps its name and may be missing from the token list: look it up by name
+      id=$(curl -s -H "Coder-Session-Token: $session" "$url/api/v2/users/me/keys/tokens/bootstrap" | jq -r '.id // empty')
+      if [ -n "$id" ]; then
         curl -fsS -X DELETE -H "Coder-Session-Token: $session" "$url/api/v2/users/me/keys/$id" >/dev/null
-      done
+      fi
       # lifetime 0 is the default of 7 days, counted from the last use and also the admin maximum
       jq -n '{token_name: "bootstrap", lifetime: 0}' |
         curl -fsS -X POST -H 'Content-Type: application/json' -H "Coder-Session-Token: $session" --data @- \
