@@ -3,7 +3,7 @@ module github.com/muhlba91/homelab-dev-infrastructure
 go 1.27.5
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261221061632-61263bcbcd5f
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20261221194204-2bdea1866690
 	github.com/pulumi/pulumi-tls/sdk/v5 v5.6.3
 	github.com/pulumi/pulumi-vault/sdk/v7 v7.14.1
 	github.com/pulumi/pulumi/sdk/v3 v3.282.0
