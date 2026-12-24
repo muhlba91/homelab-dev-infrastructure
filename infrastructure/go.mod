@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/muhlba91/pulumi-shared-library v0.0.0-20261224064423-35d46638b241
-	github.com/pulumi/pulumi-tls/sdk/v5 v5.6.3
+	github.com/pulumi/pulumi-tls/sdk/v5 v5.6.4
 	github.com/pulumi/pulumi-vault/sdk/v7 v7.14.1
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
 	github.com/pulumiverse/pulumi-scaleway/sdk v1.65.0
