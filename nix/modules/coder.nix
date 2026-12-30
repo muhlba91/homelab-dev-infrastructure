@@ -5,6 +5,7 @@
   config,
   lib,
   pkgs,
+  pkgsUnstable,
   ...
 }:
 let
@@ -35,6 +36,13 @@ lib.mkIf c.enable {
       assertion = c.oidc == null || proxied;
       message = "dev.coder.oidc needs an https dev.coder.accessUrl";
     }
+  ];
+
+  # From nixos-unstable: the release stays behind upstream. An overlay, so that the server, the
+  # workspace agents and the provisioning units all run one version. Terraform, which the package
+  # wraps, stays the release's (unfree: allowed there only).
+  nixpkgs.overlays = [
+    (final: _: { coder = pkgsUnstable.coder.override { inherit (final) terraform; }; })
   ];
 
   # Terraform is BSL-licensed (unfree in nixpkgs).
