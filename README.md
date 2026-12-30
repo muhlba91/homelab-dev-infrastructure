@@ -185,5 +185,5 @@ RENDER_DIR=/tmp/render make -C infrastructure test && OUTPUTS=/tmp/render/output
   these job names.
 - `main`: preview and Nix checks, `pulumi up`, then `./host deploy` and `./host health` for hosts with
   `deploy.automated: true`.
-- Renovate automerges patch and minor updates, except `flake.lock` and NixOS releases (merging those changes the
-  hosts).
+- Renovate automerges patch and minor updates and the weekly `flake.lock` maintenance (merging changes the hosts).
+  A new NixOS release is a pull request only.

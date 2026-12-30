@@ -22,16 +22,23 @@
     },
     "lockFileMaintenance": {
         "enabled": true,
-        "automerge": false,
+        "automerge": true,
         "schedule": [
             "after 8am and before 12pm on sunday"
         ]
     },
     "packageRules": [
         {
-            "description": "flake.lock and NixOS releases change the dev VMs: merging is the moment they change, so never automerge",
+            "description": "A NixOS release (nixpkgs branch nixos-YY.MM) needs a review: never automerge; lock file maintenance stays automerged",
             "matchManagers": [
                 "nix"
+            ],
+            "matchDepNames": [
+                "nixpkgs"
+            ],
+            "matchUpdateTypes": [
+                "major",
+                "minor"
             ],
             "automerge": false
         },
